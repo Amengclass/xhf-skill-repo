@@ -1,0 +1,38 @@
+# xhf-skill-repo
+
+个人收集 / 整理的 Agent Skills 仓库（Claude Code、Codex、Cursor 等兼容 SKILL.md 的工具均可使用）。
+
+## 技能列表
+
+| 技能 | 说明 | 来源 |
+| --- | --- | --- |
+| [motion-showreel](skills/motion-showreel/SKILL.md) | 用代码制作图形、文字或界面动画视频，输出 MP4 与可编辑源码，最长 20 分钟。支持 BGM / 音效、口播与 TTS。 | [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel) |
+| [ian-xiaohei-illustrations](skills/ian-xiaohei-illustrations/SKILL.md) | 生成 Ian 风格的中文正文配图：小黑 IP、纯白手绘、少量红橙蓝批注。 | [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
+
+## 目录结构
+
+```
+skills/
+  motion-showreel/             # SKILL.md + references/ + scripts/ + assets/
+  ian-xiaohei-illustrations/   # SKILL.md + references/ + assets/examples/
+```
+
+## 安装
+
+Claude Code 用户级技能目录（Windows）：
+
+```powershell
+git clone https://github.com/Amengclass/xhf-skill-repo.git
+Copy-Item .\xhf-skill-repo\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse -Force
+```
+
+也可只复制需要的单个技能目录。安装后重启会话，技能会出现在可用技能列表中。
+
+## 来源与许可
+
+本仓库中的技能来自各自上游项目，按原样收录（含其许可证与署名文件），版权归原作者所有：
+
+- `motion-showreel` — MIT，© 2026 ConardLi / garden-skills，见 [LICENSE](skills/motion-showreel/LICENSE) 与 `manifest.json` 中的 homepage。
+- `ian-xiaohei-illustrations` — MIT，© 2026 Ian，见 [LICENSE](skills/ian-xiaohei-illustrations/LICENSE) 与 [NOTICE.md](skills/ian-xiaohei-illustrations/NOTICE.md)（要求保留 "Ian Xiaohei Illustrations" 名称或署名）。
+
+如需更新，请以上游仓库为准。
