@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "page": "03_outro",
+  "bindings": [
+    {
+      "unit": "u-takeaway",
+      "group": "u-takeaway",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-end",
+      "group": "cap-b-end",
+      "confidence": "contract"
+    }
+  ],
+  "unbound": []
+}

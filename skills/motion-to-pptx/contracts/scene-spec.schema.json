@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Amengclass/xhf-skill-repo/skills/motion-to-pptx/contracts/scene-spec.schema.json",
+  "title": "Scene Spec",
+  "description": "从 motion-showreel 项目提取的可机读场景契约。它描述影片里有什么、在什么时间发生，不描述 PPT 如何实现。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "canvas", "style", "scenes", "beats", "unsupported"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project"],
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "影片项目的绝对路径。"
+        },
+        "entry": {
+          "type": "string",
+          "description": "主页面文件，通常是 index.html。"
+        },
+        "timeline": {
+          "type": "string",
+          "description": "时间轴文件，通常是 timeline.js；单文件影片可省略。"
+        },
+        "ref": {
+          "type": "string",
+          "description": "提取时的 git ref 或内容摘要，便于回溯。"
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "fps", "duration"],
+      "properties": {
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "duration": {"type": "number", "exclusiveMinimum": 0, "description": "秒。"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette", "fonts"],
+      "properties": {
+        "palette": {
+          "type": "object",
+          "description": "语义色名到十六进制值的映射，如 background / ink / accent / muted / block / pool。",
+          "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        },
+        "fonts": {
+          "type": "object",
+          "description": "语义字体名到字体栈的映射，如 sans / mono。",
+          "additionalProperties": {"type": "string"}
+        },
+        "typeScale": {
+          "type": "object",
+          "description": "语义字号（影片画布像素），如 title / caption / label。",
+          "additionalProperties": {"type": "number"}
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "description": "影片里的布局常量（原始画布坐标），如 service/node/band/block/gap。Stage 3 会按画布比例换算。",
+      "additionalProperties": true
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start", "end"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "stage": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "同一舞台（持续存在的画布/对象组）的 id。相邻且 stage 相同的场景会合并到同一页；缺省时每个场景自成一页。"
+          },
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "title": {"type": "string"},
+          "summary": {"type": "string"},
+          "beats": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "属于该场景的 beat id，按播放顺序。"
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "scene", "start", "end", "action", "target"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "scene": {"type": "string"},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "action": {
+            "enum": ["appear", "disappear", "move", "pulse", "draw", "swap"],
+            "description": "影片中的视觉动作；不是 PPT 效果名。"
+          },
+          "target": {
+            "type": "string",
+            "description": "影片元素 id 或语义名，如 node-a、block-a0、caption。"
+          },
+          "caption": {
+            "type": "string",
+            "description": "该 beat 期间的底部字幕，没有则省略。"
+          },
+          "from": {
+            "type": "array",
+            "items": {"type": "number"},
+            "description": "move 的起点 [x, y]，影片坐标。"
+          },
+          "to": {
+            "type": "array",
+            "items": {"type": "number"},
+            "description": "move 的终点 [x, y]，影片坐标。"
+          },
+          "direction": {
+            "enum": ["up", "down", "left", "right"],
+            "description": "draw 的视觉方向（期望看到的方向，不是 XML 里的 wipe 参数）。"
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "无法在 PPT 中还原的效果，必须显式列出（如 WebGL、粒子、滤镜、弹簧、视频）。"
+    }
+  }
+}

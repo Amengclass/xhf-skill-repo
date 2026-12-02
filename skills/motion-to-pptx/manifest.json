@@ -1,0 +1,62 @@
+{
+  "name": "motion-to-pptx",
+  "version": "0.6.3",
+  "description": "Workflow skill that turns motion-showreel code animations into natively editable, natively animated ppt-master decks.",
+  "author": {
+    "name": "xhf",
+    "github": "https://github.com/Amengclass/"
+  },
+  "license": "MIT",
+  "delivery": "bundle-only",
+  "entry": "SKILL.md",
+  "vendor": {
+    "status": "ready",
+    "vendoredAt": "2026-12-02",
+    "note": "Complete upstream trees. Never modify vendored sources; upgrades replace the whole directory and re-run doctor.",
+    "skills": [
+      {
+        "name": "motion-showreel",
+        "source": "https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel",
+        "license": "MIT",
+        "ref": "0.2.1",
+        "checksum": "sha256:682e5e2e921b129d9bad46370810a4b62020d616acbecec2c1345f99d308c236",
+        "files": 115,
+        "note": "scripts/node_modules is intentionally excluded; run scripts/setup.sh after install."
+      },
+      {
+        "name": "ppt-master",
+        "source": "https://github.com/hugohe3/ppt-master",
+        "license": "MIT",
+        "ref": "36da87803977e55bb6ea5de6ec1deab18f4656c2",
+        "version": "6.10.1",
+        "checksum": "sha256:f974b20a7571c4979b9314ca3d5477c5540c24f8ab1a9c75666e6a73d600daa0",
+        "files": 13099
+      }
+    ]
+  },
+  "contracts": [
+    "contracts/scene-spec.schema.json",
+    "contracts/deck-plan.schema.json",
+    "contracts/group-map.schema.json"
+  ],
+  "scripts": [
+    "scripts/doctor.mjs",
+    "scripts/inspect_film.mjs",
+    "scripts/plan_deck.mjs",
+    "scripts/validate_handoff.mjs",
+    "scripts/scaffold_group_map.mjs",
+    "scripts/bind_animations.mjs",
+    "scripts/check_structure.py",
+    "scripts/compare_deck.py",
+    "scripts/patch_motion_paths.py",
+    "scripts/check_timing.py",
+    "scripts/verify_play.ps1",
+    "scripts/analyze_play.py",
+    "scripts/make_review.py",
+    "scripts/make_repro.py",
+    "scripts/self-test.mjs"
+  ],
+  "examples": [
+    "examples/minimal"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "source": {
+    "project": "examples/minimal (synthetic film)",
+    "entry": "index.html",
+    "timeline": "timeline.js"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 20
+  },
+  "style": {
+    "palette": {
+      "background": "#FFFFFF",
+      "ink": "#141414",
+      "accent": "#C7000B",
+      "block": "#26292E",
+      "muted": "#C2C8D0"
+    },
+    "fonts": {
+      "sans": "\"Microsoft YaHei\", sans-serif",
+      "mono": "Consolas, monospace"
+    },
+    "typeScale": {
+      "title": 56,
+      "caption": 24,
+      "label": 18
+    }
+  },
+  "geometry": {
+    "nodeA": [700, 200],
+    "blockSize": [140, 80]
+  },
+  "scenes": [
+    { "id": "open", "start": 0, "end": 5, "title": "开场" },
+    { "id": "flow", "start": 5, "end": 15, "title": "请求流" },
+    { "id": "outro", "start": 16, "end": 20, "title": "落版" }
+  ],
+  "beats": [
+    { "id": "b-title", "scene": "open", "start": 0.5, "end": 2, "action": "appear", "target": "title", "caption": "一次请求，两颗节点" },
+    { "id": "b-req", "scene": "flow", "start": 5, "end": 7, "action": "appear", "target": "req-dot", "caption": "请求先到 A" },
+    { "id": "b-move", "scene": "flow", "start": 7, "end": 9, "action": "move", "target": "req-dot", "from": [100, 100], "to": [400, 500], "caption": "带前缀进入节点" },
+    { "id": "b-block", "scene": "flow", "start": 9, "end": 11, "action": "draw", "target": "block-a0", "caption": "K/V 逐块写入" },
+    { "id": "b-hit", "scene": "flow", "start": 11, "end": 13, "action": "pulse", "target": "block-a0", "caption": "本地命中" },
+    { "id": "b-gone", "scene": "flow", "start": 13, "end": 15, "action": "disappear", "target": "req-dot" },
+    { "id": "b-end", "scene": "outro", "start": 16, "end": 19, "action": "appear", "target": "takeaway", "caption": "下一次，少算一半" }
+  ],
+  "unsupported": []
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Amengclass/xhf-skill-repo/skills/motion-to-pptx/contracts/deck-plan.schema.json",
+  "title": "Deck Plan",
+  "description": "scene-spec 到 PPT 的规划结果：页面、静态层、动画单元，以及动画单元的 group id 契约。它是 ppt-master authoring 的输入，也是 animations.json 的绑定依据。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "deck", "pages"],
+  "properties": {
+    "version": {"const": 1},
+    "source": {
+      "type": "string",
+      "description": "scene-spec.json 的路径（相对于本项目）。"
+    },
+    "deck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "target", "canvasScale"],
+      "properties": {
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "target": {
+          "enum": ["wps", "pptx"],
+          "description": "交付播放器。决定 wipe 方向与路径后处理策略。"
+        },
+        "canvasScale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "影片画布到 PPT 画布的缩放比（如 1280/1920 = 0.6667）。"
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sourceScenes", "units"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{2}_[a-z0-9-]+$",
+            "description": "页面 id，必须与 ppt-master 的 SVG 文件名主干一致，如 01_lookup。"
+          },
+          "sourceScenes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "title": {"type": "string"},
+          "staticLayers": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "不需要动画的结构层（面板、底板、虚线槽位、静态箭头）。按 ppt-master 的约束写成根级图元。"
+          },
+          "units": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "role", "beat"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$",
+                  "description": "同时是 ppt-master 顶层 <g id> 的契约名。创建后不得改名。"
+                },
+                "role": {
+                  "enum": ["title", "legend", "panel", "block", "dot", "ring", "line", "label", "caption", "other"]
+                },
+                "beat": {
+                  "type": "string",
+                  "description": "该 unit 的入场拍（scene-spec 的 beat id）。staticAtStart 时忽略。"
+                },
+                "action": {
+                  "enum": ["appear", "disappear", "move", "pulse", "draw", "swap"],
+                  "description": "入场动作；缺省取该 beat 在 scene-spec 里的 action。同一拍有多个 unit 且动作不同时必须写。"
+                },
+                "text": {"type": "string"},
+                "staticAtStart": {
+                  "type": "boolean",
+                  "description": "true 表示页面打开时就可见，不参与入场动画；events 仍然生效。"
+                },
+                "primary": {
+                  "type": "boolean",
+                  "description": "该 unit 在本拍是单击的落点。同一拍最多一个 primary；缺省取本拍第一个 unit。"
+                },
+                "direction": {
+                  "enum": ["up", "down", "left", "right"],
+                  "description": "draw 入场时的视觉方向（期望方向；WPS 的翻转由 binder 处理）。"
+                },
+                "delay": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "入场相对本次单击的延迟（秒）。缺省 0；同一 unit 的后续事件会自动排在入场之后。"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "入场效果时长（秒）。缺省按动作取默认值。"
+                },
+                "events": {
+                  "type": "array",
+                  "description": "入场之后的动作序列。缺省时只按 beat 的 action 做一次入场。",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["beat"],
+                    "properties": {
+                      "beat": {"type": "string"},
+                      "action": {
+                        "enum": ["appear", "disappear", "move", "pulse", "draw", "swap"],
+                        "description": "缺省时取该 beat 在 scene-spec 里的 action。"
+                      },
+                      "from": {
+                        "type": "array",
+                        "items": {"type": "number"},
+                        "description": "move 的起点，影片坐标；缺省取 scene-spec 的 beat.from。"
+                      },
+                      "to": {
+                        "type": "array",
+                        "items": {"type": "number"},
+                        "description": "move 的终点，影片坐标；缺省取 scene-spec 的 beat.to。"
+                      },
+                      "primary": {
+                        "type": "boolean",
+                        "description": "该事件是这一拍的单击落点。同一拍最多一个 primary。"
+                      },
+                      "direction": {
+                        "enum": ["up", "down", "left", "right"],
+                        "description": "draw 入场时的视觉方向。"
+                      },
+                      "delay": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "相对本次单击的延迟（秒）。缺省接在同 unit 上一个效果之后。"
+                      },
+                      "duration": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "description": "效果时长（秒）。"
+                      },
+                      "notes": {"type": "string"}
+                    }
+                  }
+                },
+                "overlap": {
+                  "type": "string",
+                  "description": "与其他单元重叠时的处理说明（ppt-master 要求顶层模块 bounds 两两不相交）。"
+                },
+                "notes": {"type": "string"}
+              }
+            }
+          },
+          "captions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["beat", "text"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$",
+                  "description": "字幕分组 id，同时是顶层 <g id> 的契约名；缺省为 cap-<beat>。"
+                },
+                "beat": {"type": "string"},
+                "text": {"type": "string"},
+                "overlap": {
+                  "type": "string",
+                  "description": "本字幕与其他单元重叠时的说明（字幕通常是同位置的叠放组）。"
+                }
+              }
+            },
+            "description": "逐拍切换的底部字幕；每句一个独立 group，按 beat 入场、下一拍退场。"
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "usesUngroupedStaticPrimitives": {"type": "boolean"},
+              "usesCustomMotionPath": {"type": "boolean"},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

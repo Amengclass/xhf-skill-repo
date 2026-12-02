@@ -1,0 +1,35 @@
+{
+  "slides": {
+    "01_open": {
+      "clicks": 1,
+      "effects": 2,
+      "groups": 2,
+      "beats": 1
+    },
+    "02_flow": {
+      "clicks": 5,
+      "effects": 12,
+      "groups": 6,
+      "beats": 5
+    },
+    "03_outro": {
+      "clicks": 1,
+      "effects": 2,
+      "groups": 2,
+      "beats": 1
+    }
+  },
+  "customPaths": [
+    {
+      "slide": "02_flow",
+      "slideIndex": 1,
+      "group": "u-req-dot",
+      "beat": "b-move",
+      "dx": 0.1563,
+      "dy": 0.3704,
+      "preset": "path_diagonal_down_right"
+    }
+  ],
+  "warnings": [],
+  "inferred": []
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "page": "01_open",
+  "bindings": [
+    {
+      "unit": "u-title",
+      "group": "u-title",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-title",
+      "group": "cap-b-title",
+      "confidence": "contract"
+    }
+  ],
+  "unbound": []
+}

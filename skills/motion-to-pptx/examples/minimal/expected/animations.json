@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "slides": {
+    "01_open": {
+      "groups": {
+        "u-title": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.2,
+              "order": 1
+            }
+          ]
+        },
+        "cap-b-title": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 2
+            }
+          ]
+        }
+      }
+    },
+    "02_flow": {
+      "groups": {
+        "u-req-dot": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.2,
+              "order": 1
+            },
+            {
+              "effect": "path_diagonal_down_right",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.7,
+              "order": 3
+            },
+            {
+              "effect": "exit_fade",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.25,
+              "order": 12
+            }
+          ]
+        },
+        "cap-b-req": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 2
+            },
+            {
+              "effect": "exit_fade",
+              "trigger": "with-previous",
+              "delay": 0,
+              "duration": 0.15,
+              "order": 4
+            }
+          ]
+        },
+        "cap-b-move": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 5
+            },
+            {
+              "effect": "exit_fade",
+              "trigger": "with-previous",
+              "delay": 0,
+              "duration": 0.15,
+              "order": 7
+            }
+          ]
+        },
+        "u-block-a0": {
+          "effects": [
+            {
+              "effect": "entrance_wipe",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.5,
+              "order": 6,
+              "effect_options": {
+                "direction": "up"
+              }
+            },
+            {
+              "effect": "emphasis_grow_shrink",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.4,
+              "order": 9,
+              "effect_options": {
+                "size": 108
+              }
+            }
+          ]
+        },
+        "cap-b-block": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 8
+            },
+            {
+              "effect": "exit_fade",
+              "trigger": "with-previous",
+              "delay": 0,
+              "duration": 0.15,
+              "order": 10
+            }
+          ]
+        },
+        "cap-b-hit": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 11
+            }
+          ]
+        }
+      }
+    },
+    "03_outro": {
+      "groups": {
+        "u-takeaway": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "on-click",
+              "delay": 0,
+              "duration": 0.2,
+              "order": 1
+            }
+          ]
+        },
+        "cap-b-end": {
+          "effects": [
+            {
+              "effect": "entrance_fade",
+              "trigger": "with-previous",
+              "delay": 0.15,
+              "duration": 0.15,
+              "order": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

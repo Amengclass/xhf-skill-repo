@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "source": "scene-spec.json",
+  "deck": {
+    "width": 1280,
+    "height": 720,
+    "target": "wps",
+    "canvasScale": 0.6666666666666666,
+    "notes": "film 1920x1080 -> deck 1280x720"
+  },
+  "pages": [
+    {
+      "id": "01_open",
+      "sourceScenes": [
+        "open"
+      ],
+      "title": "开场",
+      "units": [
+        {
+          "id": "u-title",
+          "role": "title",
+          "beat": "b-title",
+          "action": "appear",
+          "staticAtStart": false,
+          "primary": true
+        }
+      ],
+      "captions": [
+        {
+          "id": "cap-b-title",
+          "beat": "b-title",
+          "text": "一次请求，两颗节点"
+        }
+      ],
+      "constraints": {
+        "usesUngroupedStaticPrimitives": true,
+        "usesCustomMotionPath": false,
+        "notes": "Draft from plan_deck.mjs: panel/band/slot backplates must be authored as root-level primitives, not top-level <g>, so unit bounds stay pairwise disjoint."
+      }
+    },
+    {
+      "id": "02_flow",
+      "sourceScenes": [
+        "flow"
+      ],
+      "title": "请求流",
+      "units": [
+        {
+          "id": "u-req-dot",
+          "role": "dot",
+          "beat": "b-req",
+          "action": "appear",
+          "staticAtStart": false,
+          "events": [
+            {
+              "beat": "b-move",
+              "action": "move",
+              "from": [
+                100,
+                100
+              ],
+              "to": [
+                400,
+                500
+              ]
+            },
+            {
+              "beat": "b-gone",
+              "action": "disappear"
+            }
+          ],
+          "primary": true
+        },
+        {
+          "id": "u-block-a0",
+          "role": "block",
+          "beat": "b-block",
+          "action": "draw",
+          "staticAtStart": false,
+          "events": [
+            {
+              "beat": "b-hit",
+              "action": "pulse"
+            }
+          ],
+          "primary": true
+        }
+      ],
+      "captions": [
+        {
+          "id": "cap-b-req",
+          "beat": "b-req",
+          "text": "请求先到 A"
+        },
+        {
+          "id": "cap-b-move",
+          "beat": "b-move",
+          "text": "带前缀进入节点"
+        },
+        {
+          "id": "cap-b-block",
+          "beat": "b-block",
+          "text": "K/V 逐块写入"
+        },
+        {
+          "id": "cap-b-hit",
+          "beat": "b-hit",
+          "text": "本地命中"
+        }
+      ],
+      "constraints": {
+        "usesUngroupedStaticPrimitives": true,
+        "usesCustomMotionPath": false,
+        "notes": "Draft from plan_deck.mjs: panel/band/slot backplates must be authored as root-level primitives, not top-level <g>, so unit bounds stay pairwise disjoint."
+      }
+    },
+    {
+      "id": "03_outro",
+      "sourceScenes": [
+        "outro"
+      ],
+      "title": "落版",
+      "units": [
+        {
+          "id": "u-takeaway",
+          "role": "other",
+          "beat": "b-end",
+          "action": "appear",
+          "staticAtStart": false,
+          "primary": true
+        }
+      ],
+      "captions": [
+        {
+          "id": "cap-b-end",
+          "beat": "b-end",
+          "text": "下一次，少算一半"
+        }
+      ],
+      "constraints": {
+        "usesUngroupedStaticPrimitives": true,
+        "usesCustomMotionPath": false,
+        "notes": "Draft from plan_deck.mjs: panel/band/slot backplates must be authored as root-level primitives, not top-level <g>, so unit bounds stay pairwise disjoint."
+      }
+    }
+  ]
+}

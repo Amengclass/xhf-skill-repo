@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "page": "02_flow",
+  "bindings": [
+    {
+      "unit": "u-req-dot",
+      "group": "u-req-dot",
+      "confidence": "contract"
+    },
+    {
+      "unit": "u-block-a0",
+      "group": "u-block-a0",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-req",
+      "group": "cap-b-req",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-move",
+      "group": "cap-b-move",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-block",
+      "group": "cap-b-block",
+      "confidence": "contract"
+    },
+    {
+      "unit": "cap-b-hit",
+      "group": "cap-b-hit",
+      "confidence": "contract"
+    }
+  ],
+  "unbound": []
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Amengclass/xhf-skill-repo/skills/motion-to-pptx/contracts/group-map.schema.json",
+  "title": "Group Map",
+  "description": "authoring 完成后的绑定记录：deck-plan 的每个 unit 实际落在哪个顶层 <g id> 上。它是 animations.json 的生成依据，也是保真报告的凭证。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "page", "bindings", "unbound"],
+  "properties": {
+    "version": {"const": 1},
+    "page": {
+      "type": "string",
+      "pattern": "^[0-9]{2}_[a-z0-9-]+$"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["unit", "group", "confidence"],
+        "properties": {
+          "unit": {
+          "type": "string",
+          "description": "deck-plan 的 unit id，或 captions[].id。两者都是动画锚点。"
+        },
+          "group": {
+            "type": "string",
+            "description": "SVG 里的顶层 <g id>，必须真实存在。"
+          },
+          "confidence": {
+            "enum": ["contract", "inferred"],
+            "description": "contract = 按 deck-plan 的 id 契约命中；inferred = 事后按角色/文案/顺序匹配。"
+          },
+          "reason": {
+            "type": "string",
+            "description": "inferred 时必须写明匹配依据。"
+          }
+        }
+      }
+    },
+    "unbound": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "无法绑定到任何顶层 group 的 unit。非空即失败：必须修复 authoring 或调整 deck-plan，不得静默跳过。"
+    },
+    "notes": {"type": "string"}
+  }
+}
