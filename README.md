@@ -9,6 +9,7 @@
 | [motion-to-pptx](skills/motion-to-pptx/SKILL.md) | 把 motion-showreel 做的代码动画（HTML/MP4）转成 ppt-master 原生可编辑的 PPTX：原生形状 + 原生动画，逐拍映射并带 T1 时序契约与 T2 放映采样验证。 | 本仓库自制（xhf），内置 motion-showreel 与 ppt-master 两个上游 skill 的完整副本 |
 | [motion-showreel](skills/motion-showreel/SKILL.md) | 用代码制作图形、文字或界面动画视频，输出 MP4 与可编辑源码，最长 20 分钟。支持 BGM / 音效、口播与 TTS。 | [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel) |
 | [ian-xiaohei-illustrations](skills/ian-xiaohei-illustrations/SKILL.md) | 生成 Ian 风格的中文正文配图：小黑 IP、纯白手绘、少量红橙蓝批注。 | [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
+| [vibe-learning](skills/vibe-learning/SKILL.md) | 问一句想学的，AI 边讲边画一张图；多页分步图、选中追问、复述对比、思维模型库。本机 Node 服务 + 浏览器页面，用自己的 Claude Code 额度。 | [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning)（含 [Windows 适配](skills/vibe-learning/CHANGES-WINDOWS.md)） |
 
 ## 目录结构
 
@@ -18,7 +19,10 @@ skills/
                                # + vendor/{motion-showreel,ppt-master}（完整内置）
   motion-showreel/             # SKILL.md + references/ + scripts/ + assets/
   ian-xiaohei-illustrations/   # SKILL.md + references/ + assets/examples/
+  vibe-learning/               # SKILL.md + serve.mjs + start.cmd + 页面与 vendor 资源
 ```
+
+> `vibe-learning` 是「skill 当入口、本体是本机网页应用」的形态：`SKILL.md` 负责打开/更新/排错，学习界面跑在 `127.0.0.1:4178`。Windows 上用 `start.cmd` 或 `node serve.mjs` 启动。
 
 ## 安装
 
@@ -33,10 +37,11 @@ Copy-Item .\xhf-skill-repo\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse 
 
 ## 来源与许可
 
-本仓库中的技能来自各自上游项目，按原样收录（含其许可证与署名文件），版权归原作者所有：
+本仓库中的技能来自各自上游项目（`vibe-learning` 带 Windows 适配，其余按原样收录），含其许可证与署名文件，版权归原作者所有：
 
 - `motion-to-pptx` — 本仓库自制（© 2026 xhf），MIT。它内置两个上游 skill 的完整副本：`vendor/motion-showreel`（MIT，© 2026 ConardLi / garden-skills）与 `vendor/ppt-master`（MIT，© hugohe3），副本保持上游原样，许可证见 `skills/motion-to-pptx/vendor/LICENSES/`。
 - `motion-showreel` — MIT，© 2026 ConardLi / garden-skills，见 [LICENSE](skills/motion-showreel/LICENSE) 与 `manifest.json` 中的 homepage。
 - `ian-xiaohei-illustrations` — MIT，© 2026 Ian，见 [LICENSE](skills/ian-xiaohei-illustrations/LICENSE) 与 [NOTICE.md](skills/ian-xiaohei-illustrations/NOTICE.md)（要求保留 "Ian Xiaohei Illustrations" 名称或署名）。
+- `vibe-learning` — MIT，© Tasihi89，见 [LICENSE](skills/vibe-learning/LICENSE)。相对上游的改动与验证范围见 [CHANGES-WINDOWS.md](skills/vibe-learning/CHANGES-WINDOWS.md)：`serve.mjs` 的三处 Windows 修正、`SKILL.md` 的 Windows 分支、新增 `start.cmd`。
 
 如需更新，请以上游仓库为准。

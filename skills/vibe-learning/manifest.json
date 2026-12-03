@@ -1,0 +1,11 @@
+{
+  "name": "vibe-learning",
+  "version": "1.0.0",
+  "category": "Learning / Local Web App",
+  "description": "A local web app launched through a Claude Code skill: ask one sentence, and Claude explains while drawing a diagram beside the text. Multi-page step-by-step figures, follow-up questions on selected text, restate-and-compare review, and a mind-model library. Runs on 127.0.0.1 with the user's own Claude Code login. This copy adds a Windows port (claude.exe resolution, browser launch, host-auth env stripping, start.cmd).",
+  "homepage": "https://github.com/Tasihi89/vibe-learning",
+  "compat": [
+    "claude-code"
+  ],
+  "patches": "CHANGES-WINDOWS.md"
+}
