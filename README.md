@@ -10,6 +10,9 @@
 | [motion-showreel](skills/motion-showreel/SKILL.md) | 用代码制作图形、文字或界面动画视频，输出 MP4 与可编辑源码，最长 20 分钟。支持 BGM / 音效、口播与 TTS。 | [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel) |
 | [ian-xiaohei-illustrations](skills/ian-xiaohei-illustrations/SKILL.md) | 生成 Ian 风格的中文正文配图：小黑 IP、纯白手绘、少量红橙蓝批注。 | [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
 | [vibe-learning](skills/vibe-learning/SKILL.md) | 问一句想学的，AI 边讲边画一张图；多页分步图、选中追问、复述对比、思维模型库。本机 Node 服务 + 浏览器页面，用自己的 Claude Code 额度。 | [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning)（含 [Windows 适配](skills/vibe-learning/CHANGES-WINDOWS.md)） |
+| [github-readme](skills/github-readme/SKILL.md) | 写 / 评审 GitHub 开源仓库 README 的规范手册：四问结构模板、shields.io 徽章（动态与静态）、多语言、配套文件、发布前检查清单。 | 本仓库自制（xhf） |
+| [release-flow](skills/release-flow/SKILL.md) | 为任意项目生成多平台构建 / 发布 workflow：先探测技术栈、再收集构建信息，最后输出可直接用的 GitHub Actions / GitCode CI YAML，覆盖 CI / Release / Quality / Publish。 | 本仓库自制（xhf） |
+| [tool-intro](skills/tool-intro/SKILL.md) | 为工具 / 产品写面向普通用户的中文介绍（`INTRO.md`）：七段固定结构、每个能力按「需求&背景 → 解决方案」写，含技术原理、对比表与折叠 FAQ。 | 本仓库自制（xhf） |
 
 ## 目录结构
 
@@ -20,6 +23,9 @@ skills/
   motion-showreel/             # SKILL.md + references/ + scripts/ + assets/
   ian-xiaohei-illustrations/   # SKILL.md + references/ + assets/examples/
   vibe-learning/               # SKILL.md + serve.mjs + start.cmd + 页面与 vendor 资源
+  github-readme/               # SKILL.md
+  release-flow/                # SKILL.md
+  tool-intro/                  # SKILL.md
 ```
 
 > `vibe-learning` 是「skill 当入口、本体是本机网页应用」的形态：`SKILL.md` 负责打开/更新/排错，学习界面跑在 `127.0.0.1:4178`。Windows 上用 `start.cmd` 或 `node serve.mjs` 启动。
@@ -43,5 +49,6 @@ Copy-Item .\xhf-skill-repo\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse 
 - `motion-showreel` — MIT，© 2026 ConardLi / garden-skills，见 [LICENSE](skills/motion-showreel/LICENSE) 与 `manifest.json` 中的 homepage。
 - `ian-xiaohei-illustrations` — MIT，© 2026 Ian，见 [LICENSE](skills/ian-xiaohei-illustrations/LICENSE) 与 [NOTICE.md](skills/ian-xiaohei-illustrations/NOTICE.md)（要求保留 "Ian Xiaohei Illustrations" 名称或署名）。
 - `vibe-learning` — MIT，© Tasihi89，见 [LICENSE](skills/vibe-learning/LICENSE)。相对上游的改动与验证范围见 [CHANGES-WINDOWS.md](skills/vibe-learning/CHANGES-WINDOWS.md)：`serve.mjs` 的三处 Windows 修正、`SKILL.md` 的 Windows 分支、新增 `start.cmd`。
+- `github-readme`、`release-flow`、`tool-intro` — 本仓库自制（© 2026 xhf），MIT。
 
 如需更新，请以上游仓库为准。

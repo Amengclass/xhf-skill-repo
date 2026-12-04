@@ -1,0 +1,13 @@
+{
+  "name": "github-readme",
+  "version": "1.0.0",
+  "category": "Documentation / Open Source",
+  "description": "Write or review a GitHub repository README: structure template, shields.io badges (dynamic and static), multilingual files, companion files, and a pre-release checklist. README answers four questions in order: what it is, why it is good, how to run it in three steps, and whether it is alive (version, license, maintenance).",
+  "homepage": "https://github.com/Amengclass/xhf-skill-repo",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode"
+  ]
+}

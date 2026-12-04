@@ -1,0 +1,13 @@
+{
+  "name": "release-flow",
+  "version": "1.0.0",
+  "category": "CI/CD",
+  "description": "Generate multi-platform build and release workflows for any project: detect the tech stack, collect build facts, then emit ready-to-use YAML for GitHub Actions, GitCode CI and similar platforms, covering CI, release, quality and publish stages. Probe first, collect second, generate last.",
+  "homepage": "https://github.com/Amengclass/xhf-skill-repo",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode"
+  ]
+}

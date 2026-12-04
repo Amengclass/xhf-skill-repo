@@ -1,0 +1,13 @@
+{
+  "name": "tool-intro",
+  "version": "1.0.0",
+  "category": "Documentation / Product",
+  "description": "Write a Chinese introduction document (INTRO.md) for a tool, product or open-source project aimed at end users, not developers. Fixed seven-section structure, each capability written as need-and-background then solution, plus a technical-principles chapter, a comparison table, folded FAQ, and an optional information-security note. No build or developer commands.",
+  "homepage": "https://github.com/Amengclass/xhf-skill-repo",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode"
+  ]
+}
