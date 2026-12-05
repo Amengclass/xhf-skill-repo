@@ -1,0 +1,14 @@
+{
+  "name": "find-skills",
+  "version": "1.0.0",
+  "category": "Discovery / Ecosystem",
+  "description": "Discover and install agent skills when the user asks how to do X, wants a skill for X, or asks whether a capability exists. Checks the skills.sh leaderboard first, then searches with the Skills CLI, weighs install count, source reputation and GitHub stars, and offers to install with npx skills add.",
+  "homepage": "https://skills.sh/vercel-labs/skills/find-skills",
+  "source": "https://github.com/vercel-labs/skills",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode"
+  ]
+}

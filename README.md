@@ -13,6 +13,7 @@
 | [github-readme](skills/github-readme/SKILL.md) | 写 / 评审 GitHub 开源仓库 README 的规范手册：四问结构模板、shields.io 徽章（动态与静态）、多语言、配套文件、发布前检查清单。 | 本仓库自制（xhf） |
 | [release-flow](skills/release-flow/SKILL.md) | 为任意项目生成多平台构建 / 发布 workflow：先探测技术栈、再收集构建信息，最后输出可直接用的 GitHub Actions / GitCode CI YAML，覆盖 CI / Release / Quality / Publish。 | 本仓库自制（xhf） |
 | [tool-intro](skills/tool-intro/SKILL.md) | 为工具 / 产品写面向普通用户的中文介绍（`INTRO.md`）：七段固定结构、每个能力按「需求&背景 → 解决方案」写，含技术原理、对比表与折叠 FAQ。 | 本仓库自制（xhf） |
+| [find-skills](skills/find-skills/SKILL.md) | skills.sh 排行榜第 1 名（4.7M 安装）：当用户问「X 怎么做 / 有没有 X 的技能」时，先查排行榜再搜 Skills CLI，按安装量、来源可信度、GitHub 星数筛选并帮用户安装。 | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 
 ## 目录结构
 
@@ -26,6 +27,7 @@ skills/
   github-readme/               # SKILL.md
   release-flow/                # SKILL.md
   tool-intro/                  # SKILL.md
+  find-skills/                 # SKILL.md + LICENSE
 ```
 
 > `vibe-learning` 是「skill 当入口、本体是本机网页应用」的形态：`SKILL.md` 负责打开/更新/排错，学习界面跑在 `127.0.0.1:4178`。Windows 上用 `start.cmd` 或 `node serve.mjs` 启动。
@@ -50,5 +52,6 @@ Copy-Item .\xhf-skill-repo\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse 
 - `ian-xiaohei-illustrations` — MIT，© 2026 Ian，见 [LICENSE](skills/ian-xiaohei-illustrations/LICENSE) 与 [NOTICE.md](skills/ian-xiaohei-illustrations/NOTICE.md)（要求保留 "Ian Xiaohei Illustrations" 名称或署名）。
 - `vibe-learning` — MIT，© Tasihi89，见 [LICENSE](skills/vibe-learning/LICENSE)。相对上游的改动与验证范围见 [CHANGES-WINDOWS.md](skills/vibe-learning/CHANGES-WINDOWS.md)：`serve.mjs` 的三处 Windows 修正、`SKILL.md` 的 Windows 分支、新增 `start.cmd`。
 - `github-readme`、`release-flow`、`tool-intro` — 本仓库自制（© 2026 xhf），MIT。
+- `find-skills` — MIT，© 2026 Vercel, Inc.，见 [LICENSE](skills/find-skills/LICENSE)，来源 [vercel-labs/skills](https://github.com/vercel-labs/skills)。按上游原样收录，更新请以 `npx skills update` 或上游仓库为准。
 
 如需更新，请以上游仓库为准。
