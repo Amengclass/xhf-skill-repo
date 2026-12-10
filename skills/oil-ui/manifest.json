@@ -1,0 +1,16 @@
+{
+  "name": "oil-ui",
+  "version": "0.35.2",
+  "category": "Design / UI",
+  "description": "UI/UX design skill for AI coding agents: explore distinct visual directions, generate side-by-side HTML comparisons on request, check DESIGN.md conflicts, and refine against real browser screenshots. Host-neutral text workflow; optional Python 3.10+ comparison generator and Node 22+ screenshot/media helpers. Defers to oil-ui-pro when installed.",
+  "homepage": "https://skills.sh/oil-oil/oil-ui",
+  "source": "https://github.com/oil-oil/oil-ui",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode",
+    "windsurf",
+    "cline"
+  ]
+}

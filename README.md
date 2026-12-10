@@ -14,6 +14,7 @@
 | [release-flow](skills/release-flow/SKILL.md) | 为任意项目生成多平台构建 / 发布 workflow：先探测技术栈、再收集构建信息，最后输出可直接用的 GitHub Actions / GitCode CI YAML，覆盖 CI / Release / Quality / Publish。 | 本仓库自制（xhf） |
 | [tool-intro](skills/tool-intro/SKILL.md) | 为工具 / 产品写面向普通用户的中文介绍（`INTRO.md`）：七段固定结构、每个能力按「需求&背景 → 解决方案」写，含技术原理、对比表与折叠 FAQ。 | 本仓库自制（xhf） |
 | [find-skills](skills/find-skills/SKILL.md) | skills.sh 排行榜第 1 名（4.7M 安装）：当用户问「X 怎么做 / 有没有 X 的技能」时，先查排行榜再搜 Skills CLI，按安装量、来源可信度、GitHub 星数筛选并帮用户安装。 | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
+| [oil-ui](skills/oil-ui/SKILL.md) | UI/UX 设计技能：探索不同视觉方向、按需生成多风格同屏对比页、排查 DESIGN.md 冲突、基于真实浏览器截图打磨层级。含可选的 Python 对比页生成器与 Node 截图/素材脚本。 | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) |
 
 ## 目录结构
 
@@ -28,6 +29,7 @@ skills/
   release-flow/                # SKILL.md
   tool-intro/                  # SKILL.md
   find-skills/                 # SKILL.md + LICENSE
+  oil-ui/                      # SKILL.md + references/ + scripts/ + assets/
 ```
 
 > `vibe-learning` 是「skill 当入口、本体是本机网页应用」的形态：`SKILL.md` 负责打开/更新/排错，学习界面跑在 `127.0.0.1:4178`。Windows 上用 `start.cmd` 或 `node serve.mjs` 启动。
@@ -53,5 +55,6 @@ Copy-Item .\xhf-skill-repo\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse 
 - `vibe-learning` — MIT，© Tasihi89，见 [LICENSE](skills/vibe-learning/LICENSE)。相对上游的改动与验证范围见 [CHANGES-WINDOWS.md](skills/vibe-learning/CHANGES-WINDOWS.md)：`serve.mjs` 的三处 Windows 修正、`SKILL.md` 的 Windows 分支、新增 `start.cmd`。
 - `github-readme`、`release-flow`、`tool-intro` — 本仓库自制（© 2026 xhf），MIT。
 - `find-skills` — MIT，© 2026 Vercel, Inc.，见 [LICENSE](skills/find-skills/LICENSE)，来源 [vercel-labs/skills](https://github.com/vercel-labs/skills)。按上游原样收录，更新请以 `npx skills update` 或上游仓库为准。
+- `oil-ui` — MIT，© oil-oil，见 [LICENSE](skills/oil-ui/LICENSE)，来源 [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui)。按上游原样收录（含其内置的 `skills/oil-motion-effect`），更新请以 `npx skills update` 或上游仓库为准。
 
 如需更新，请以上游仓库为准。
